@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Search, Upload, Zap, X, Radar, Loader2 } from 'lucide-react';
+import { Search, Upload, Zap, X, Radar, Loader2, Menu } from 'lucide-react';
 import { useLeads } from '../../context/LeadsContext';
 import ImportZone from '../Import/ImportZone';
 
-export default function Header() {
+export default function Header({ setMobileMenuOpen }: { setMobileMenuOpen?: (v: boolean) => void }) {
     const { filters, setFilters, stats, searchLeads, enrichAllLeads, isSearching, searchStatus } = useLeads();
     const [showImport, setShowImport] = useState(false);
     const [snCompany, setSnCompany] = useState('');
@@ -31,6 +31,15 @@ export default function Header() {
                     padding: '0 20px',
                     gap: 12,
                 }}>
+                    {/* Hamburger Menu for Mobile */}
+                    <button
+                        className="mobile-menu-btn"
+                        onClick={() => setMobileMenuOpen?.(true)}
+                        style={{ display: 'none', background: 'transparent', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', padding: 0 }}
+                    >
+                        <Menu size={20} />
+                    </button>
+
                     {/* Title */}
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginRight: 8 }}>
                         <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>

@@ -1,4 +1,4 @@
-
+import { useState } from 'react';
 import { LeadsProvider } from './context/LeadsContext';
 import Sidebar from './components/Layout/Sidebar';
 import Header from './components/Layout/Header';
@@ -7,6 +7,8 @@ import FunctionTabs from './components/LeadList/FunctionTabs';
 import DrawerPanel from './components/LeadDetail/DrawerPanel';
 
 export default function App() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <LeadsProvider>
       <div className="app-container" style={{
@@ -15,9 +17,9 @@ export default function App() {
         overflow: 'hidden',
         background: 'var(--bg-primary)',
       }}>
-        <Sidebar />
+        <Sidebar mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
         <div className="app-main" style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-          <Header />
+          <Header setMobileMenuOpen={setMobileMenuOpen} />
           <FunctionTabs />
           <LeadList />
         </div>
