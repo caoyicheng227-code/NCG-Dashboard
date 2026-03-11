@@ -80,68 +80,70 @@ export default function Header() {
 
                     <div style={{ flex: 1 }} />
 
-                    {/* Stats */}
-                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                        <StatusBadge count={stats.hot} label="Hot" color="#FF4444" />
-                        <StatusBadge count={stats.warm} label="Warm" color="#FF8800" />
-                        {stats.enriched > 0 && (
-                            <StatusBadge count={stats.enriched} label="Enriched" color="#22C55E" />
-                        )}
+                    <div className="header-actions" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                        {/* Stats */}
+                        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                            <StatusBadge count={stats.hot} label="Hot" color="#FF4444" />
+                            <StatusBadge count={stats.warm} label="Warm" color="#FF8800" />
+                            {stats.enriched > 0 && (
+                                <StatusBadge count={stats.enriched} label="Enriched" color="#22C55E" />
+                            )}
+                        </div>
+
+                        {/* Active SN Search toggle */}
+                        <button
+                            onClick={() => setShowSnSearch(s => !s)}
+                            title="主动猎头搜索 (Sales Navigator)"
+                            style={{
+                                display: 'flex', alignItems: 'center', gap: 6,
+                                padding: '7px 14px',
+                                background: showSnSearch ? 'rgba(139,92,246,0.2)' : 'rgba(139,92,246,0.08)',
+                                border: `1px solid ${showSnSearch ? 'rgba(139,92,246,0.5)' : 'rgba(139,92,246,0.2)'}`,
+                                borderRadius: 8, color: '#A78BFA', cursor: 'pointer',
+                                fontSize: 12, fontWeight: 600, transition: 'all 0.2s',
+                            }}
+                        >
+                            <Radar size={13} />
+                            主动搜索
+                        </button>
+
+                        {/* Enrich All */}
+                        <button
+                            onClick={() => enrichAllLeads()}
+                            title="AI 批量富化所有线索"
+                            style={{
+                                display: 'flex', alignItems: 'center', gap: 6,
+                                padding: '7px 14px',
+                                background: 'rgba(255,105,0,0.1)',
+                                border: '1px solid rgba(255,105,0,0.25)',
+                                borderRadius: 8, color: '#FF6900', cursor: 'pointer',
+                                fontSize: 12, fontWeight: 600, transition: 'all 0.2s',
+                            }}
+                            onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,105,0,0.2)')}
+                            onMouseLeave={e => (e.currentTarget.style.background = 'rgba(255,105,0,0.1)')}
+                        >
+                            <Zap size={13} />
+                            全部富化
+                        </button>
+
+                        {/* Import */}
+                        <button
+                            onClick={() => setShowImport(true)}
+                            style={{
+                                display: 'flex', alignItems: 'center', gap: 6,
+                                padding: '7px 14px',
+                                background: 'linear-gradient(135deg, #003781 0%, #0055CC 100%)',
+                                border: 'none', borderRadius: 8, color: '#fff', cursor: 'pointer',
+                                fontSize: 12, fontWeight: 600, transition: 'all 0.2s',
+                                boxShadow: '0 2px 8px rgba(0,55,129,0.4)',
+                            }}
+                            onMouseEnter={e => (e.currentTarget.style.transform = 'translateY(-1px)')}
+                            onMouseLeave={e => (e.currentTarget.style.transform = 'translateY(0)')}
+                        >
+                            <Upload size={13} />
+                            导入 CSV
+                        </button>
                     </div>
-
-                    {/* Active SN Search toggle */}
-                    <button
-                        onClick={() => setShowSnSearch(s => !s)}
-                        title="主动猎头搜索 (Sales Navigator)"
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: 6,
-                            padding: '7px 14px',
-                            background: showSnSearch ? 'rgba(139,92,246,0.2)' : 'rgba(139,92,246,0.08)',
-                            border: `1px solid ${showSnSearch ? 'rgba(139,92,246,0.5)' : 'rgba(139,92,246,0.2)'}`,
-                            borderRadius: 8, color: '#A78BFA', cursor: 'pointer',
-                            fontSize: 12, fontWeight: 600, transition: 'all 0.2s',
-                        }}
-                    >
-                        <Radar size={13} />
-                        主动搜索
-                    </button>
-
-                    {/* Enrich All */}
-                    <button
-                        onClick={() => enrichAllLeads()}
-                        title="AI 批量富化所有线索"
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: 6,
-                            padding: '7px 14px',
-                            background: 'rgba(255,105,0,0.1)',
-                            border: '1px solid rgba(255,105,0,0.25)',
-                            borderRadius: 8, color: '#FF6900', cursor: 'pointer',
-                            fontSize: 12, fontWeight: 600, transition: 'all 0.2s',
-                        }}
-                        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,105,0,0.2)')}
-                        onMouseLeave={e => (e.currentTarget.style.background = 'rgba(255,105,0,0.1)')}
-                    >
-                        <Zap size={13} />
-                        全部富化
-                    </button>
-
-                    {/* Import */}
-                    <button
-                        onClick={() => setShowImport(true)}
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: 6,
-                            padding: '7px 14px',
-                            background: 'linear-gradient(135deg, #003781 0%, #0055CC 100%)',
-                            border: 'none', borderRadius: 8, color: '#fff', cursor: 'pointer',
-                            fontSize: 12, fontWeight: 600, transition: 'all 0.2s',
-                            boxShadow: '0 2px 8px rgba(0,55,129,0.4)',
-                        }}
-                        onMouseEnter={e => (e.currentTarget.style.transform = 'translateY(-1px)')}
-                        onMouseLeave={e => (e.currentTarget.style.transform = 'translateY(0)')}
-                    >
-                        <Upload size={13} />
-                        导入 CSV
-                    </button>
                 </div>
 
                 {/* Active SN Search panel */}

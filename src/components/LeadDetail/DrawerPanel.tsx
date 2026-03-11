@@ -48,7 +48,7 @@ export default function DrawerPanel() {
             />
 
             {/* Drawer */}
-            <aside style={{
+            <aside className="drawer-panel" style={{
                 position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 50,
                 width: 480,
                 background: 'var(--bg-secondary)',

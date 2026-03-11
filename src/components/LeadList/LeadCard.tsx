@@ -98,7 +98,7 @@ export default function LeadCard({ lead }: { lead: Lead }) {
             }}
         >
             {/* Row 1: Avatar + Info + Score */}
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+            <div className="lead-card-content" style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                 {/* Avatar */}
                 <div style={{
                     width: 44, height: 44, borderRadius: 12, flexShrink: 0,
@@ -159,7 +159,7 @@ export default function LeadCard({ lead }: { lead: Lead }) {
             </div>
 
             {/* Row 2: Function badge + Segment badge + Enrich button */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <div className="lead-card-actions" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                 {/* Function badge */}
                 <span style={{
                     fontSize: 10, padding: '2px 8px', borderRadius: 99, fontWeight: 700,
